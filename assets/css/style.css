@@ -353,6 +353,36 @@ ul.projects li:last-child { border-bottom: 0; }
   border-color: #b9d3f2;
 }
 
+/* ---------- 游戏墙 ---------- */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.game-grid a {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #f4f5f7;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.game-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.game-grid a:hover {
+  transform: translateY(-3px);
+  border-color: #b9d3f2;
+  box-shadow: 0 10px 22px -12px rgba(16, 24, 40, .45);
+}
+
 /* ---------- 页脚 ---------- */
 footer {
   margin-top: 64px;
@@ -390,4 +420,5 @@ footer {
   ul.news li { grid-template-columns: 66px 1fr; }
   .gallery { column-count: 2; column-gap: 10px; }
   .gallery a { margin-bottom: 10px; }
+  .game-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 }
