@@ -1,14 +1,15 @@
-/* 冯典状 · 个人主页样式
+/* 冯典状 · 个人主页样式（深色 / 科技感）
    布局参考：kaichengchen.github.io（AcademicPages / 双栏 + 左侧信息栏） */
 
 :root {
-  --text: #24292f;
-  --muted: #6a737d;
-  --accent: #0b62c4;
-  --accent-soft: #eaf2fd;
-  --border: #e6e8ec;
-  --bg: #ffffff;
-  --panel: #f7f9fb;
+  --bg: #0a0d13;
+  --text: #e6edf3;
+  --muted: #8b96a5;
+  --accent: #4cc2ff;
+  --accent-dim: #8fd8ff;
+  --accent-soft: rgba(76, 194, 255, .10);
+  --border: #1d2532;
+  --panel: rgba(255, 255, 255, .035);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -17,13 +18,34 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1100px 620px at 12% -8%, rgba(76, 194, 255, .16), transparent 60%),
+    radial-gradient(900px 560px at 100% 0%, rgba(124, 92, 255, .13), transparent 55%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", sans-serif;
   font-size: 16.5px;
   line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 细网格光晕，营造科技感（纯 CSS，无图片请求） */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .032) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 75%);
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -31,6 +53,8 @@ a:hover { text-decoration: underline; }
 
 /* ---------- 整体两栏 ---------- */
 .wrap {
+  position: relative;
+  z-index: 1;
   max-width: 1180px;
   margin: 0 auto;
   padding: 56px 40px 72px;
@@ -51,11 +75,10 @@ a:hover { text-decoration: underline; }
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 16%;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: #f2f4f7;
+  object-fit: contain;
+  object-position: center top;
+  background: transparent;
+  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, .7));
 }
 
 .side-info { min-width: 0; }
@@ -63,9 +86,10 @@ a:hover { text-decoration: underline; }
 .sidebar .name {
   font-size: 1.62rem;
   font-weight: 700;
-  letter-spacing: .01em;
+  letter-spacing: .02em;
   line-height: 1.35;
-  margin: 20px 0 8px;
+  margin: 22px 0 8px;
+  color: #f4f9fd;
 }
 
 .sidebar .meta {
@@ -83,8 +107,9 @@ nav.site {
 }
 
 nav.site a {
-  color: var(--text);
+  color: #b6c2d1;
   font-size: 1rem;
+  transition: color .15s ease;
 }
 
 nav.site a:hover { color: var(--accent); text-decoration: none; }
@@ -101,17 +126,21 @@ nav.site a[aria-current="page"] {
   max-width: 760px;
 }
 
+body.wide .content { max-width: none; }
+
 .content h1 {
   font-size: 2rem;
   line-height: 1.35;
   font-weight: 700;
   margin: 0 0 26px;
+  color: #f4f9fd;
 }
 
 .content h2 {
   font-size: 1.28rem;
   font-weight: 700;
   margin: 44px 0 18px;
+  color: #eef5fb;
 }
 
 .content h2.tight { margin-top: 0; }
@@ -121,6 +150,7 @@ nav.site a[aria-current="page"] {
   font-weight: 700;
   line-height: 1.55;
   margin: 0 0 6px;
+  color: #eaf2f9;
 }
 
 .content p { margin: 0 0 16px; }
@@ -138,7 +168,7 @@ ul.news li {
   display: grid;
   grid-template-columns: 80px 1fr;
   gap: 14px;
-  padding: 10px 0;
+  padding: 11px 0;
   border-bottom: 1px dashed var(--border);
   font-size: .97rem;
 }
@@ -147,106 +177,10 @@ ul.news li:last-child { border-bottom: 0; }
 
 ul.news .date {
   color: var(--muted);
-  font-size: .9rem;
-  font-variant-numeric: tabular-nums;
-  padding-top: 2px;
-}
-
-/* ---------- 论文条目 ---------- */
-.paper {
-  padding: 22px 0 20px;
-  border-bottom: 1px solid var(--border);
-}
-
-#publications .paper:first-of-type { padding-top: 6px; }
-#publications .paper:last-of-type { border-bottom: 0; }
-
-.paper .authors {
-  font-size: .94rem;
-  color: #374151;
-  margin: 0 0 3px;
-}
-
-.paper .authors strong { color: var(--text); font-weight: 700; }
-
-.paper .venue {
-  font-size: .94rem;
-  color: var(--muted);
-  margin: 0 0 10px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 12px;
-}
-
-.tag {
-  font-size: .76rem;
-  line-height: 1;
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: #0a4f9e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .84rem;
   letter-spacing: .02em;
-}
-
-/* ---------- 按钮 ---------- */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: inherit;
-  font-size: .87rem;
-  line-height: 1;
-  padding: 9px 16px;
-  border-radius: 7px;
-  border: 1px solid var(--accent);
-  background: #fff;
-  color: var(--accent);
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease;
-}
-
-.btn:hover { background: var(--accent-soft); text-decoration: none; }
-
-.btn.solid {
-  background: var(--accent);
-  color: #fff;
-}
-
-.btn.solid:hover { background: #0a55ab; }
-
-.btn.lg {
-  font-size: 1rem;
-  padding: 13px 22px;
-  border-radius: 8px;
-}
-
-/* ---------- 摘要折叠块 ---------- */
-.abstract {
-  margin: 14px 0 0;
-  padding: 14px 18px;
-  background: var(--panel);
-  border-left: 3px solid #cfe0f5;
-  border-radius: 0 8px 8px 0;
-  font-size: .94rem;
-  line-height: 1.85;
-  color: #3d4451;
-}
-
-.abstract p { margin: 0; }
-
-.note {
-  color: var(--muted);
-  font-size: .95rem;
+  padding-top: 4px;
 }
 
 /* ---------- 科研项目 ---------- */
@@ -273,13 +207,13 @@ ul.projects li:last-child { border-bottom: 0; }
   line-height: 1;
   padding: 5px 0;
   border-radius: 5px;
-  background: #eef1f4;
-  color: #5f6b77;
+  background: rgba(255, 255, 255, .06);
+  color: #93a1b3;
 }
 
 .role.lead {
   background: var(--accent-soft);
-  color: #0a4f9e;
+  color: var(--accent-dim);
   font-weight: 600;
 }
 
@@ -287,6 +221,7 @@ ul.projects li:last-child { border-bottom: 0; }
   display: block;
   font-size: .98rem;
   line-height: 1.6;
+  color: #dfe8f2;
 }
 
 .pmeta {
@@ -294,6 +229,142 @@ ul.projects li:last-child { border-bottom: 0; }
   font-size: .86rem;
   color: var(--muted);
   margin-top: 2px;
+}
+
+/* ---------- 论文条目 ---------- */
+.paper {
+  padding: 22px 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+#publications .paper:first-of-type { padding-top: 6px; }
+#publications .paper:last-of-type { border-bottom: 0; }
+#working-papers .paper:last-child { border-bottom: 0; }
+
+.paper .authors {
+  font-size: .94rem;
+  color: #b6c2d1;
+  margin: 0 0 3px;
+}
+
+.paper .authors strong { color: #eaf2f9; font-weight: 700; }
+
+.paper .venue {
+  font-size: .94rem;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.paper .desc {
+  font-size: .94rem;
+  color: #a9b6c6;
+  margin: 8px 0 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.tag {
+  font-size: .76rem;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(76, 194, 255, .16);
+  color: #7fd3ff;
+  letter-spacing: .02em;
+}
+
+/* ---------- 按钮 ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: .87rem;
+  line-height: 1;
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: 1px solid rgba(76, 194, 255, .45);
+  background: rgba(76, 194, 255, .06);
+  color: var(--accent-dim);
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.btn:hover {
+  background: rgba(76, 194, 255, .16);
+  border-color: var(--accent);
+  color: #d9f2ff;
+  text-decoration: none;
+}
+
+.btn.solid {
+  background: linear-gradient(180deg, #55c8ff, #2aa7e6);
+  color: #04121b;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.btn.solid:hover { filter: brightness(1.08); color: #04121b; }
+
+.btn.lg {
+  font-size: 1rem;
+  padding: 13px 22px;
+  border-radius: 8px;
+}
+
+/* ---------- 摘要折叠块 ---------- */
+.abstract {
+  margin: 14px 0 0;
+  padding: 14px 18px;
+  background: var(--panel);
+  border-left: 3px solid rgba(76, 194, 255, .55);
+  border-radius: 0 8px 8px 0;
+  font-size: .94rem;
+  line-height: 1.85;
+  color: #c4d1e0;
+}
+
+.abstract p { margin: 0; }
+
+.note {
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+/* ---------- CV：内嵌 PDF ---------- */
+.pdf-frame {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, .95);
+}
+
+.pdf-frame iframe {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 235px);
+  min-height: 620px;
+  border: 0;
+  background: #fff;
+}
+
+.pdf-hint {
+  margin: 10px 0 0;
+  font-size: .85rem;
+  color: var(--muted);
 }
 
 /* ---------- 小猫相册 ---------- */
@@ -315,7 +386,13 @@ ul.projects li:last-child { border-bottom: 0; }
   height: auto;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: #f4f5f7;
+  background: #11161f;
+  transition: transform .18s ease, border-color .18s ease;
+}
+
+.gallery a:hover img {
+  transform: translateY(-2px);
+  border-color: rgba(76, 194, 255, .45);
 }
 
 /* ---------- 页脚 ---------- */
@@ -323,7 +400,7 @@ footer {
   margin-top: 64px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
-  color: #9aa3ad;
+  color: #6b7787;
   font-size: .85rem;
 }
 
@@ -355,4 +432,5 @@ footer {
   ul.news li { grid-template-columns: 66px 1fr; }
   .gallery { column-count: 2; column-gap: 10px; }
   .gallery a { margin-bottom: 10px; }
+  .pdf-frame iframe { height: calc(100vh - 210px); min-height: 520px; }
 }
