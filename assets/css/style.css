@@ -286,6 +286,26 @@ ul.projects li:last-child { border-bottom: 0; }
   border-radius: 8px;
 }
 
+/* 暂无摘要 / 全文时的浅色禁用态 */
+.btn[disabled],
+.btn[disabled]:hover {
+  background: #f7f8fa;
+  border-color: #e4e8ed;
+  color: #b6bec8;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.btn.solid[disabled],
+.btn.solid[disabled]:hover {
+  background: #eff2f5;
+  border-color: #e4e8ed;
+  color: #aab3bf;
+  font-weight: 400;
+  cursor: not-allowed;
+  filter: none;
+}
+
 /* ---------- 摘要折叠块 ---------- */
 .abstract {
   margin: 14px 0 0;
