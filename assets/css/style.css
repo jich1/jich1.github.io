@@ -1,0 +1,358 @@
+/* 冯典状 · 个人主页样式
+   布局参考：kaichengchen.github.io（AcademicPages / 双栏 + 左侧信息栏） */
+
+:root {
+  --text: #24292f;
+  --muted: #6a737d;
+  --accent: #0b62c4;
+  --accent-soft: #eaf2fd;
+  --border: #e6e8ec;
+  --bg: #ffffff;
+  --panel: #f7f9fb;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  font-size: 16.5px;
+  line-height: 1.8;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- 整体两栏 ---------- */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 40px 72px;
+  display: flex;
+  gap: 72px;
+  align-items: flex-start;
+}
+
+/* ---------- 左侧栏 ---------- */
+.sidebar {
+  flex: 0 0 248px;
+  width: 248px;
+  position: sticky;
+  top: 48px;
+}
+
+.sidebar .avatar {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 16%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #f2f4f7;
+}
+
+.side-info { min-width: 0; }
+
+.sidebar .name {
+  font-size: 1.62rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.35;
+  margin: 20px 0 8px;
+}
+
+.sidebar .meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.65;
+}
+
+nav.site {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+nav.site a {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+nav.site a:hover { color: var(--accent); text-decoration: none; }
+
+nav.site a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- 右侧正文 ---------- */
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 760px;
+}
+
+.content h1 {
+  font-size: 2rem;
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 0 0 26px;
+}
+
+.content h2 {
+  font-size: 1.28rem;
+  font-weight: 700;
+  margin: 44px 0 18px;
+}
+
+.content h2.tight { margin-top: 0; }
+
+.content h3 {
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.55;
+  margin: 0 0 6px;
+}
+
+.content p { margin: 0 0 16px; }
+
+.lead p { margin-bottom: 10px; }
+
+/* ---------- 近况 / News ---------- */
+ul.news {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.news li {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: .97rem;
+}
+
+ul.news li:last-child { border-bottom: 0; }
+
+ul.news .date {
+  color: var(--muted);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+/* ---------- 论文条目 ---------- */
+.paper {
+  padding: 22px 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+#publications .paper:first-of-type { padding-top: 6px; }
+#publications .paper:last-of-type { border-bottom: 0; }
+
+.paper .authors {
+  font-size: .94rem;
+  color: #374151;
+  margin: 0 0 3px;
+}
+
+.paper .authors strong { color: var(--text); font-weight: 700; }
+
+.paper .venue {
+  font-size: .94rem;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.tag {
+  font-size: .76rem;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #0a4f9e;
+  letter-spacing: .02em;
+}
+
+/* ---------- 按钮 ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: .87rem;
+  line-height: 1;
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: 1px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.btn:hover { background: var(--accent-soft); text-decoration: none; }
+
+.btn.solid {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn.solid:hover { background: #0a55ab; }
+
+.btn.lg {
+  font-size: 1rem;
+  padding: 13px 22px;
+  border-radius: 8px;
+}
+
+/* ---------- 摘要折叠块 ---------- */
+.abstract {
+  margin: 14px 0 0;
+  padding: 14px 18px;
+  background: var(--panel);
+  border-left: 3px solid #cfe0f5;
+  border-radius: 0 8px 8px 0;
+  font-size: .94rem;
+  line-height: 1.85;
+  color: #3d4451;
+}
+
+.abstract p { margin: 0; }
+
+.note {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* ---------- 科研项目 ---------- */
+ul.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.projects li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+ul.projects li:last-child { border-bottom: 0; }
+
+.role {
+  display: inline-block;
+  text-align: center;
+  font-size: .74rem;
+  line-height: 1;
+  padding: 5px 0;
+  border-radius: 5px;
+  background: #eef1f4;
+  color: #5f6b77;
+}
+
+.role.lead {
+  background: var(--accent-soft);
+  color: #0a4f9e;
+  font-weight: 600;
+}
+
+.ptitle {
+  display: block;
+  font-size: .98rem;
+  line-height: 1.6;
+}
+
+.pmeta {
+  display: block;
+  font-size: .86rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---------- 小猫相册 ---------- */
+.gallery {
+  column-count: 3;
+  column-gap: 14px;
+  margin-top: 4px;
+}
+
+.gallery a {
+  display: block;
+  margin: 0 0 14px;
+  break-inside: avoid;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #f4f5f7;
+}
+
+/* ---------- 页脚 ---------- */
+footer {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: #9aa3ad;
+  font-size: .85rem;
+}
+
+#placeholder { min-height: 55vh; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px) {
+  .wrap {
+    flex-direction: column;
+    gap: 36px;
+    padding: 36px 22px 56px;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    flex: none;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .sidebar .avatar { width: 122px; flex: 0 0 122px; border-radius: 10px; }
+  .sidebar .side-info { flex: 1 1 auto; }
+  .sidebar .name { margin-top: 0; font-size: 1.35rem; }
+  nav.site { flex-direction: row; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+
+  .content h1 { font-size: 1.7rem; }
+  ul.news li { grid-template-columns: 66px 1fr; }
+  .gallery { column-count: 2; column-gap: 10px; }
+  .gallery a { margin-bottom: 10px; }
+}
