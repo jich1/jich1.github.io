@@ -423,7 +423,11 @@ body.pof nav.site {
   object-fit: contain;
 }
 
-.gallery.games a.wide { margin-bottom: 34px; }
+.gallery.games a.wide {
+  width: 100%;
+  margin-left: 0;
+  margin-bottom: 34px;
+}
 
 .r0 { --rot: -3.2deg; }
 .r1 { --rot: 2.4deg; }
