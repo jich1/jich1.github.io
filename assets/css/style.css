@@ -404,3 +404,150 @@ footer {
   .gallery { column-count: 2; column-gap: 10px; }
   .gallery a { margin-bottom: 10px; }
 }
+
+/* =========================================================
+   🐱 页面：月薪喵背景 + 隐藏个人信息
+   ========================================================= */
+body.bare .avatar,
+body.bare .name,
+body.bare .meta { visibility: hidden; }
+
+body.cat-bg {
+  background:
+    radial-gradient(900px 600px at 12% 0%, #fff3e2 0%, rgba(255,243,226,0) 60%),
+    radial-gradient(900px 600px at 92% 8%, #ffe6f1 0%, rgba(255,230,241,0) 60%),
+    linear-gradient(165deg, #fffaf4 0%, #fff1e4 45%, #ffe9f0 100%);
+  background-attachment: fixed;
+}
+
+.deco {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+body.cat-bg .wrap { position: relative; z-index: 1; }
+
+.deco-cats img {
+  position: absolute;
+  height: auto;
+  opacity: .92;
+  filter: drop-shadow(0 10px 18px rgba(120, 80, 60, .16));
+  animation: miao-float 7s ease-in-out infinite alternate;
+}
+
+.deco-cats .d1  { width: 128px; left: 1%;   top: 5%;   transform: rotate(-8deg); animation-delay: -.4s; }
+.deco-cats .d2  { width: 156px; right: 1%;  top: 2%;   transform: rotate(7deg);  animation-delay: -2.1s; }
+.deco-cats .d3  { width: 104px; left: 2%;   top: 36%;  transform: rotate(5deg);  animation-delay: -1.2s; }
+.deco-cats .d4  { width: 136px; right: 2%;  top: 31%;  transform: rotate(-6deg); animation-delay: -3.3s; }
+.deco-cats .d5  { width: 146px; left: 3%;   bottom: 9%; transform: rotate(4deg); animation-delay: -2.7s; }
+.deco-cats .d6  { width: 112px; right: 4%;  bottom: 6%; transform: rotate(-10deg); animation-delay: -.9s; }
+.deco-cats .d7  { width: 92px;  left: 45%;  top: 0;     transform: rotate(6deg);  animation-delay: -4.2s; }
+.deco-cats .d8  { width: 96px;  right: 11%; top: 58%;   transform: rotate(-4deg); animation-delay: -1.8s; }
+.deco-cats .d9  { width: 108px; left: 18%;  bottom: 1%; transform: rotate(8deg);  animation-delay: -3.9s; }
+.deco-cats .d10 { width: 88px;  right: 22%; top: 0;     transform: rotate(-7deg); animation-delay: -2.4s; }
+
+@keyframes miao-float {
+  from { translate: 0 0; }
+  to   { translate: 0 -12px; }
+}
+
+@media (max-width: 860px) {
+  .deco-cats .d3, .deco-cats .d7, .deco-cats .d8, .deco-cats .d9, .deco-cats .d10 { display: none; }
+  .deco-cats .d1 { width: 84px; }
+  .deco-cats .d2 { width: 96px; }
+  .deco-cats .d4 { width: 88px; }
+  .deco-cats .d5 { width: 92px; }
+  .deco-cats .d6 { width: 80px; }
+}
+
+/* =========================================================
+   🎮 页面：空洞骑士 · 苦痛之路
+   ========================================================= */
+body.pof {
+  background-color: #07060c;
+  color: #ded8f0;
+}
+
+body.pof::before {
+  content: "";
+  position: fixed;
+  inset: -60px;
+  z-index: -2;
+  background: url("../img/games/game-15.jpg") center / cover no-repeat;
+  filter: blur(26px) brightness(.26) saturate(.85);
+  transform: scale(1.15);
+}
+
+body.pof::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 50% 12%, rgba(126, 96, 214, .18), transparent 70%),
+    radial-gradient(120% 90% at 50% 100%, rgba(0, 0, 0, .92), transparent 65%);
+}
+
+body.pof .wrap { position: relative; z-index: 1; }
+body.pof .content h1 { color: #efeaff; }
+
+/* 深色背景下让 emoji 更显眼 */
+body.pof .content h1.emoji-title,
+body.pof nav.site a[href="cats.html"],
+body.pof nav.site a[href="games.html"] {
+  filter: brightness(1.35) drop-shadow(0 0 10px rgba(170, 145, 255, .55));
+}
+body.pof nav.site a { color: #b9b1d6; }
+body.pof nav.site a:hover,
+body.pof nav.site a[aria-current="page"] { color: #fff; }
+body.pof nav.site a[aria-current="page"] {
+  text-shadow: 0 0 14px rgba(150, 120, 255, .7);
+}
+body.pof footer { color: #6d6685; border-top-color: #221c33; }
+
+.pof-quote {
+  text-align: center;
+  margin: -6px 0 34px;
+  padding: 0 8px;
+}
+
+.pof-quote .q {
+  margin: 0;
+  font-family: "STKaiti", "KaiTi", "Kaiti SC", "Noto Serif SC", serif;
+  font-size: 1.32rem;
+  line-height: 2;
+  letter-spacing: .14em;
+  color: #eae4ff;
+  text-shadow:
+    0 0 16px rgba(150, 120, 255, .55),
+    0 0 42px rgba(90, 60, 170, .35);
+}
+
+.pof-quote .en {
+  margin: 12px 0 0;
+  font-size: .7rem;
+  letter-spacing: .42em;
+  color: #857ca6;
+  text-transform: uppercase;
+}
+
+.pof-quote .en::before,
+.pof-quote .en::after {
+  content: "—";
+  margin: 0 10px;
+  color: #4b4268;
+}
+
+body.pof .gallery img {
+  border-color: #241d38;
+  background: #0d0b16;
+}
+
+body.pof .gallery.games a:hover img {
+  border-color: #8b7bd8;
+  box-shadow: 0 12px 30px -12px rgba(130, 100, 230, .55);
+}
