@@ -359,11 +359,90 @@ ul.projects li:last-child { border-bottom: 0; }
   line-height: 1.25;
 }
 
-/* ---------- 游戏墙 ---------- */
-.gallery.games a:hover img {
-  transform: translateY(-3px);
-  border-color: #b9d3f2;
-  box-shadow: 0 10px 22px -12px rgba(16, 24, 40, .45);
+/* ---------- 游戏墙：方形裁切 + 错落排布 ---------- */
+.pof-hero {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.pof-hero img {
+  width: min(84vw, 90vh);
+  height: auto;
+  border-radius: 10px;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 50px 140px -50px #000, 0 0 0 1px rgba(255, 255, 255, .06);
+  filter: brightness(.95) contrast(1.04);
+  opacity: .97;
+}
+
+body.pof .wrap { z-index: 2; }
+
+.gallery.games {
+  column-gap: 30px;
+  padding-top: 10px;
+}
+
+/* 导航在亮图之上也要看得清 */
+body.pof nav.site {
+  background: rgba(9, 7, 16, .74);
+  border: 1px solid rgba(150, 130, 220, .18);
+  border-radius: 14px;
+  padding: 18px 20px;
+  backdrop-filter: blur(8px);
+  width: max-content;
+  min-width: 150px;
+}
+
+.gallery.games a {
+  --rot: 0deg;
+  margin: 0 0 30px;
+  transform: rotate(var(--rot));
+  transition: transform .22s ease;
+}
+
+.gallery.games a:hover {
+  transform: rotate(var(--rot)) translateY(-4px) scale(1.02);
+  text-decoration: none;
+}
+
+.gallery.games img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 0;
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .75);
+}
+
+.gallery.games a.wide img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.gallery.games a.wide { margin-bottom: 34px; }
+
+.r0 { --rot: -3.2deg; }
+.r1 { --rot: 2.4deg; }
+.r2 { --rot: -1.4deg; }
+.r3 { --rot: 3.4deg; }
+.r4 { --rot: -2.6deg; }
+.r5 { --rot: 1.2deg; }
+.r6 { --rot: -.8deg; }
+
+.w0 { width: 100%; }
+.w1 { width: 88%; margin-left: 7%; }
+.w2 { width: 96%; margin-left: -4%; }
+.w3 { width: 82%; margin-left: 12%; }
+.w4 { width: 100%; }
+
+@media (max-width: 860px) {
+  .gallery.games { column-gap: 16px; }
+  .gallery.games a { margin-bottom: 16px; }
+  .w1, .w2, .w3 { width: 100%; margin-left: 0; }
 }
 
 /* ---------- 页脚 ---------- */
@@ -508,39 +587,6 @@ body.pof nav.site a[aria-current="page"] {
   text-shadow: 0 0 14px rgba(150, 120, 255, .7);
 }
 body.pof footer { color: #6d6685; border-top-color: #221c33; }
-
-.pof-quote {
-  text-align: center;
-  margin: -6px 0 34px;
-  padding: 0 8px;
-}
-
-.pof-quote .q {
-  margin: 0;
-  font-family: "STKaiti", "KaiTi", "Kaiti SC", "Noto Serif SC", serif;
-  font-size: 1.32rem;
-  line-height: 2;
-  letter-spacing: .14em;
-  color: #eae4ff;
-  text-shadow:
-    0 0 16px rgba(150, 120, 255, .55),
-    0 0 42px rgba(90, 60, 170, .35);
-}
-
-.pof-quote .en {
-  margin: 12px 0 0;
-  font-size: .7rem;
-  letter-spacing: .42em;
-  color: #857ca6;
-  text-transform: uppercase;
-}
-
-.pof-quote .en::before,
-.pof-quote .en::after {
-  content: "—";
-  margin: 0 10px;
-  color: #4b4268;
-}
 
 body.pof .gallery img {
   border-color: #241d38;
