@@ -605,3 +605,35 @@ body.pof .gallery.games a:hover img {
   border-color: #8b7bd8;
   box-shadow: 0 12px 30px -12px rgba(130, 100, 230, .55);
 }
+
+/* ---------- 图片灯箱（点击放大，再点任意处还原） ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 5vh 5vw;
+  background: rgba(18, 12, 8, .55);
+  -webkit-backdrop-filter: blur(14px) saturate(.92);
+  backdrop-filter: blur(14px) saturate(.92);
+  cursor: zoom-out;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: 88vw;
+  max-height: 88vh;
+  border-radius: 14px;
+  box-shadow: 0 30px 90px -20px rgba(0, 0, 0, .7);
+  animation: lb-in .18s ease;
+}
+
+@keyframes lb-in {
+  from { transform: scale(.94); opacity: .35; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+body.lb-open { overflow: hidden; }
