@@ -32,23 +32,23 @@
       <h1>教学</h1>
 
       <section id="theses">
-        <h2 class="tight">指导的硕士学位论文</h2>
+        <h2 class="tight">指导的学位论文</h2>
         <p class="note">西南大学经济管理学院 2023 级硕士研究生学位论文</p>
         <article class="paper">
-          <h3>空气污染、管理者行为与股价崩盘风险</h3>
-          <p class="authors">徐健</p>
+          <h3>数智化转型对企业绿色创新持续性的影响研究</h3>
+          <p class="authors">梁晨星</p>
           <div class="actions">
-            <button class="btn" type="button" data-toggle="abs-xu-jian" aria-expanded="false" aria-controls="abs-xu-jian">简介</button>
+            <button class="btn" type="button" data-toggle="abs-liang-chenxing" aria-expanded="false" aria-controls="abs-liang-chenxing">精要</button>
           </div>
-          <div class="abstract" id="abs-xu-jian" hidden>
-            <p>以秦岭淮河冬季供暖政策造成的空气污染地理断点为外生冲击，采用空间断点回归识别空气污染对上市公司股价崩盘风险的因果影响。研究发现，空气污染显著提高了当地公司的股价崩盘风险；其机制在于空气污染推高了管理者离职率、加快了管理层更替，使任职期间被隐藏的“坏消息”在更替后集中披露，且因健康原因离职的管理者占比明显更高。异质性分析表明，该效应在管理者薪酬较低、所在地区医疗资源匮乏、信息披露质量较差以及非国有企业中更为显著。</p>
+          <div class="abstract" id="abs-liang-chenxing" hidden>
+            <p>以 2013—2024 年我国 A 股上市公司为样本，考察数智化转型对企业绿色创新持续性的影响。研究发现，数智化转型显著提升了企业绿色创新持续性；信息透明度、供应链韧性和技术整合能力在其中发挥部分中介作用；高管环境注意力正向调节二者关系，强化了数智化转型的绿色赋能效应。异质性分析表明，该促进效应在国有企业、非重污染行业以及东部和西部地区更为显著，在非国有企业、重污染行业和中部地区则不明显。</p>
           </div>
         </article>
         <article class="paper">
           <h3>高管学术经历对企业关键核心技术突破的影响研究</h3>
           <p class="authors">张珍</p>
           <div class="actions">
-            <button class="btn" type="button" data-toggle="abs-zhang-zhen" aria-expanded="false" aria-controls="abs-zhang-zhen">简介</button>
+            <button class="btn" type="button" data-toggle="abs-zhang-zhen" aria-expanded="false" aria-controls="abs-zhang-zhen">精要</button>
           </div>
           <div class="abstract" id="abs-zhang-zhen" hidden>
             <p>以 2013—2023 年沪深 A 股制造业上市公司为样本，基于高阶梯队理论、烙印理论和资源基础理论，考察高管学术经历对企业关键核心技术突破的影响。研究发现，高管学术经历显著促进关键核心技术突破，其作用通过加大研发投入、提升内部控制质量和缓解融资约束实现；政府补贴与行业竞争强度具有正向调节作用。异质性分析表明，该效应在国有企业和大型企业、以及高校和科研院所类学术经历中更为明显，且关键核心技术突破更依赖高管团队整体的学术资本。</p>
@@ -58,7 +58,7 @@
           <h3>高管股权激励对企业“漂绿”行为影响机制的研究</h3>
           <p class="authors">梁莹</p>
           <div class="actions">
-            <button class="btn" type="button" data-toggle="abs-liang-ying" aria-expanded="false" aria-controls="abs-liang-ying">简介</button>
+            <button class="btn" type="button" data-toggle="abs-liang-ying" aria-expanded="false" aria-controls="abs-liang-ying">精要</button>
           </div>
           <div class="abstract" id="abs-liang-ying" hidden>
             <p>以 2016—2024 年沪深 A 股上市公司为样本，基于委托代理理论、信息不对称理论和资源基础观，研究高管股权激励对企业“漂绿”行为的影响及作用机制。研究发现，高管股权激励能够显著抑制企业“漂绿”，其作用通过缓解融资约束、提升高管团队稳定性、增强管理者长期主义实现；媒体压力与数字化转型进一步强化了这一抑制效应。异质性分析表明，在女性高管比例较低、非重污染行业以及环境规制较弱地区的企业中，抑制作用更为明显。</p>
@@ -71,12 +71,13 @@
   </div>
   <script>
 document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+  var label = btn.textContent;
   btn.addEventListener('click', function () {
     var panel = document.getElementById(btn.getAttribute('data-toggle'));
     var isOpen = !panel.hasAttribute('hidden');
     if (isOpen) {
       panel.setAttribute('hidden', '');
-      btn.textContent = '摘要';
+      btn.textContent = label;
       btn.setAttribute('aria-expanded', 'false');
     } else {
       panel.removeAttribute('hidden');
