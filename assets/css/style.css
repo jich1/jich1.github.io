@@ -639,109 +639,105 @@ body.pof .gallery.games a:hover img {
 body.lb-open { overflow: hidden; }
 
 /* =========================================================
-   🎮 游戏墙顶部：我做的游戏《吐痰模拟器》
+   🎮 游戏页：游戏开发 + 游戏墙 两块
    ========================================================= */
-.mygame {
+.games-dev { margin: 2px 0 40px; }
+.games-wall { margin-top: 4px; }
+.games-kicker {
+  margin: 0 0 6px !important;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: #b79bd8;
+}
+.games-heading {
+  margin: 0 0 14px !important;
+  padding: 0 0 8px;
+  font-size: 1.45rem !important;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: #efeaff;
+  border-bottom: 1px solid rgba(180, 165, 230, .22);
+}
+.games-dev .games-heading { color: #f4e2c8; border-bottom-color: rgba(242, 194, 123, .25); }
+.dev-card {
   display: flex;
-  gap: 26px;
-  align-items: stretch;
-  margin: 4px 0 38px;
-  padding: 18px;
+  gap: 24px;
+  align-items: center;
+  padding: 16px;
   border-radius: 20px;
-  border: 1px solid rgba(255, 210, 140, .35);
+  border: 1px solid rgba(242, 194, 123, .28);
   background:
-    radial-gradient(120% 130% at 0% 0%, rgba(143, 79, 32, .32), transparent 55%),
-    linear-gradient(135deg, rgba(24, 15, 11, .92), rgba(10, 10, 16, .9));
-  box-shadow: 0 24px 60px -32px rgba(0, 0, 0, .95);
+    radial-gradient(120% 135% at 0% 0%, rgba(143, 79, 32, .28), transparent 55%),
+    linear-gradient(135deg, rgba(24, 15, 11, .9), rgba(10, 10, 16, .86));
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, .95);
   text-decoration: none;
+  color: #ded8f0;
   transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
 }
-
-.mygame:hover {
+.dev-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 218, 156, .65);
-  box-shadow: 0 30px 74px -30px rgba(255, 160, 70, .28);
+  border-color: rgba(255, 218, 156, .62);
+  box-shadow: 0 30px 74px -32px rgba(255, 160, 70, .26);
   text-decoration: none;
 }
-
-.mygame > img {
+.dev-card > img {
   display: block;
-  width: 47%;
-  flex: 0 0 47%;
+  flex: 0 0 44%;
+  width: 44%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 13px;
-  border: 1px solid rgba(255, 210, 140, .22);
+  border: 1px solid rgba(242, 194, 123, .18);
   background: #0b0d14;
 }
-
-.mygame-copy {
+.dev-copy {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-start;
-  padding: 8px 6px 8px 0;
-  min-width: 0;
+  justify-content: center;
+  padding: 4px 4px 4px 0;
 }
-
-.mygame-kick {
-  font-size: 10px;
+.dev-tag {
+  font-size: .66rem;
   font-weight: 700;
-  letter-spacing: .18em;
-  color: #e2b06d;
+  letter-spacing: .16em;
+  color: #d8a86a;
 }
-
-.mygame h2 {
-  margin: 5px 0 6px;
-  padding: 0;
-  border: 0;
+.dev-title {
+  display: block;
+  margin: 5px 0 7px;
   font-family: "STKaiti", "KaiTi", "FangSong", "Microsoft YaHei", serif;
-  font-size: clamp(34px, 4.1vw, 54px);
-  line-height: 1.12;
-  letter-spacing: .05em;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .04em;
   color: #ffe0ae;
-  text-shadow: 0 0 26px rgba(255, 160, 70, .22);
 }
-
-.mygame-meta {
-  margin: 0 0 8px !important;
-  font-size: .82rem;
-  letter-spacing: .02em;
-  color: #d0a970;
-}
-
-.mygame-desc {
-  margin: 0 !important;
-  font-size: .92rem;
+.dev-desc {
+  display: block;
+  font-size: .9rem;
   line-height: 1.8;
-  color: #cdbfd8;
+  color: #cdbfd0;
 }
-
-.mygame-cta {
+.dev-cta {
   display: inline-flex;
   align-items: center;
-  margin-top: 15px;
-  padding: 8px 18px;
+  margin-top: 14px;
+  padding: 7px 17px;
   border-radius: 999px;
   background: linear-gradient(180deg, #ffe1a6, #eab05c);
   color: #24150b;
-  font-size: .82rem;
+  font-size: .8rem;
   font-weight: 700;
   letter-spacing: .05em;
 }
+.games-wall .gallery.games { margin-top: 4px; }
 
 @media (max-width: 860px) {
-  .mygame {
-    flex-direction: column;
-    gap: 14px;
-    padding: 12px;
-  }
-  .mygame > img {
-    width: 100%;
-    flex: 0 0 auto;
-  }
-  .mygame-copy {
-    padding: 2px 6px 8px;
-  }
+  .dev-card { flex-direction: column; align-items: stretch; gap: 14px; padding: 12px; }
+  .dev-card > img { flex: 0 0 auto; width: 100%; }
+  .dev-copy { padding: 2px 6px 8px; }
 }
