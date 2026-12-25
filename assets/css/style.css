@@ -637,3 +637,111 @@ body.pof .gallery.games a:hover img {
 }
 
 body.lb-open { overflow: hidden; }
+
+/* =========================================================
+   🎮 游戏墙顶部：我做的游戏《吐痰模拟器》
+   ========================================================= */
+.mygame {
+  display: flex;
+  gap: 26px;
+  align-items: stretch;
+  margin: 4px 0 38px;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 210, 140, .35);
+  background:
+    radial-gradient(120% 130% at 0% 0%, rgba(143, 79, 32, .32), transparent 55%),
+    linear-gradient(135deg, rgba(24, 15, 11, .92), rgba(10, 10, 16, .9));
+  box-shadow: 0 24px 60px -32px rgba(0, 0, 0, .95);
+  text-decoration: none;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.mygame:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 218, 156, .65);
+  box-shadow: 0 30px 74px -30px rgba(255, 160, 70, .28);
+  text-decoration: none;
+}
+
+.mygame > img {
+  display: block;
+  width: 47%;
+  flex: 0 0 47%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 210, 140, .22);
+  background: #0b0d14;
+}
+
+.mygame-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 8px 6px 8px 0;
+  min-width: 0;
+}
+
+.mygame-kick {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: #e2b06d;
+}
+
+.mygame h2 {
+  margin: 5px 0 6px;
+  padding: 0;
+  border: 0;
+  font-family: "STKaiti", "KaiTi", "FangSong", "Microsoft YaHei", serif;
+  font-size: clamp(34px, 4.1vw, 54px);
+  line-height: 1.12;
+  letter-spacing: .05em;
+  color: #ffe0ae;
+  text-shadow: 0 0 26px rgba(255, 160, 70, .22);
+}
+
+.mygame-meta {
+  margin: 0 0 8px !important;
+  font-size: .82rem;
+  letter-spacing: .02em;
+  color: #d0a970;
+}
+
+.mygame-desc {
+  margin: 0 !important;
+  font-size: .92rem;
+  line-height: 1.8;
+  color: #cdbfd8;
+}
+
+.mygame-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 15px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe1a6, #eab05c);
+  color: #24150b;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+@media (max-width: 860px) {
+  .mygame {
+    flex-direction: column;
+    gap: 14px;
+    padding: 12px;
+  }
+  .mygame > img {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+  .mygame-copy {
+    padding: 2px 6px 8px;
+  }
+}
